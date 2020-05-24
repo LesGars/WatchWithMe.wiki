@@ -8,12 +8,12 @@
 
 ## user action
 Une action utilisateur explicite (click sur le bouton play/pause, clic sur la barre temporelle pour “seek”). 
-Cette action entraine une modification du watcher state. Ces actions ne devraient (presque) JAMAIS être communiquées au serveur, car elles ne suffisent pas à décrire l’état du système (mais juste une intention utilisateur). Il y a juste le cas du play qui est un peu spécial et qui sera expliqué plus loin
+Cette action entraine une modification du watcher state. Ces actions ne devraient (presque) JAMAIS être communiquées au serveur, car elles ne suffisent pas à décrire l’état du système. Dans ce cas en revanche, elles peuvent exprimer une intention de synchronisation (cf `sync intent`)
 
 Valeurs : PLAY/PAUSE/SEEK
 
 ## watcher state
-Par défaut à “inconnu” lors du bootstrapping de l’extension et de la création de la room. le watcher state correspond à l’état de visionnement/chargement de la vidéo, et toutes ses mises à jour devraient être notifiées au serveur via websocket, et le serveur devrait recopier ces valeurs bêtement sans les changer (mais avec qqs subtilités en +, par exemple un flag qui indique si le watcher est en sync ou pas)
+Par défaut à “inconnu” lors du bootstrapping de l’extension et de la création de la room. le watcher state correspond à l’état de visionnement/chargement de la vidéo d'un watcher, et toutes ses mises à jour devraient être notifiées au serveur via websocket, et le serveur devrait recopier ces valeurs bêtement sans les changer (mais avec qqs subtilités en +, par exemple un flag qui indique si le watcher est en sync ou pas)
 
 Valeurs proposées : UNKNOWN/BUFFERING/READY/PLAY_SCHEDULED/PLAYING (default: UNKNOWN)
 
