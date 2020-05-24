@@ -2,6 +2,7 @@
 
 - user action 
 - watcher state
+- sync intent
 - sync state 
 - sync command
 
