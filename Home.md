@@ -102,3 +102,11 @@ Si un utilisateur seek la vidéo et n'est pas l'owner, alors cela doit update so
   - Repasser TOUS les watchers en watcher:UNKNOWN, et refuser tt mise à jour de watcher qui ne fournirait pas le bon numéro de syncState à jour
 - Le serveur envoyer une commande PAUSE, qui doit déclencher la MAJ du numéro de version, et doit indiquer les références du seek.
 - Suite à la réception de cet event, les clients doivent resyncer leur état 
+
+# Communications
+
+- Popup --> background script (change room, etc)
+- Content Script --> Background script (intercept video player events, video player state)
+- Background script --> Popup/Content script (room joined, syncPlay)
+- Extension (BG script) --> Server (updateWatcherState, getRoom)
+- Server --> BG Script (syncCommands)
