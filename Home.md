@@ -105,8 +105,8 @@ Si un utilisateur seek la vidéo et n'est pas l'owner, alors cela doit update so
 
 # Communications
 
-- Popup --> background script (change room, etc)
-- Content Script --> Background script (intercept video player events, video player state)
-- Background script --> Popup/Content script (room joined, syncPlay)
-- Extension (BG script) --> Server (updateWatcherState, getRoom)
-- Server --> BG Script (syncCommands)
+- Popup                 --> background script (change room, etc)
+- Content Script        --> Background script (intercept video player events, video player state)
+- Background script     --> Popup/Content script (room joined, syncPlay)
+- Extension (BG script) --> Server (joinRoom, updateWatcherState, getRoom, updateSyncIntent)
+- Server                --> BG Script (syncCommands)
